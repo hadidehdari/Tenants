@@ -32,8 +32,9 @@ CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED BY '$DB_PASS';
 GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'127.0.0.1';
 GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'localhost';
 GRANT CREATE ON *.* TO '$DB_USER'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON `tenant\_%`.* TO '$DB_USER'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON `tenant\_%`.* TO '$DB_USER'@'localhost';
+GRANT ALL PRIVILEGES ON \`tenant\\_%\`.* TO '$DB_USER'@'127.0.0.1';
+GRANT CREATE ON *.* TO '$DB_USER'@'localhost';
+GRANT ALL PRIVILEGES ON \`tenant\\_%\`.* TO '$DB_USER'@'localhost';
 FLUSH PRIVILEGES;
 SQL
 php artisan key:generate --force
