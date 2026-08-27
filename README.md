@@ -20,8 +20,14 @@ Only outside production: code `12345`. The installer forces it OFF in production
 
 ## Install
 ```bash
-sudo bash install-ubuntu24.sh --domain tenants.example.com --admin-phone 09120000000
+sudo bash install-ubuntu24.sh --domain tenants.example.com --admin-phone 09120000000 --mode staging
 ```
 
 ## GitHub workflow
 See `scripts/github-push.sh` and `COMMITS.md`.
+
+### Production
+```bash
+sudo bash install-ubuntu24.sh --domain tenants.example.com --admin-phone 09120000000 --mode production
+```
+`production` forcibly disables the fixed test OTP.
